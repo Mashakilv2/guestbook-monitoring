@@ -79,3 +79,21 @@ After deploying, Pulumi outputs:
 ```bash
 pulumi destroy
 ```
+
+## Grafana Dashboard (Stretch Goal)
+
+A custom dashboard called **"Guestbook Application Metrics"** is automatically provisioned via a ConfigMap (see `dashboard.ts`).
+
+To view it:
+
+1. Open Grafana at http://localhost:3000
+2. Go to Dashboards
+3. Open **Guestbook Application Metrics**
+
+It includes four panels:
+- Frontend Pod CPU Usage
+- Frontend Pod Memory Usage
+- Pod Restarts
+- Frontend Network Traffic
+
+All panels are scoped to the `default` namespace and filtered to `frontend-*` pods.
